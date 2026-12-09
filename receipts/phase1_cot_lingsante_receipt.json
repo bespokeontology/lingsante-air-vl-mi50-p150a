@@ -1,0 +1,17 @@
+{
+  "schema": "phase1_cot_lingsante_v2",
+  "session_id": "session-dfec0f13-d2a0-4c62-9f7e-0fcd67cc752e",
+  "model": "lingsante-3.1-air-vl",
+  "reasoning_effort": "high",
+  "compactions": 0,
+  "zip_file": "dsh-session-dfec0f13-d2a0-4c62-9f7e-0fcd67cc752e-lingsante-study-ab-part1-sanitized.zip",
+  "zip_bytes": 17349237,
+  "steps_captured": 4,
+  "decode_tokens": 11197,
+  "decode_ms": 314267,
+  "step1_decode_tok_s": 44.9727,
+  "step1to3_decode_tok_s": 38.3326,
+  "steps1to4_up_to_106k_decode_tok_s": 35.6290,
+  "aer_total": 0,
+  "edac_ue": 0
+}

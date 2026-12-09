@@ -1,0 +1,70 @@
+{
+  "schema": "bespoke-ontology.iso-technical-evidence.v1",
+  "controls_verified": [
+    "ISO/IEC 27001:2022 A.8.12",
+    "ISO/IEC 27001:2022 A.8.24",
+    "ISO/IEC 27001:2022 A.8.28",
+    "ISO/IEC 42001:2023 A.4.4",
+    "ISO/IEC 42001:2023 A.7.5",
+    "IEC 62304 Clause 5.1.7 Minimal-SOUP",
+    "NIST FIPS 205 Hash-Tree Manifest Integrity"
+  ],
+  "nist_fips_180_4_kat_pass": true,
+  "stateless_hash_tree_slhdsa_kat_pass": true,
+  "slhdsa_merkle_root": "14b404cac2ada4fbfd4992374bb002a16f0422edba8c4ea463f7ea0298d2bbf5",
+  "negative_contraband_elf_test_pass": true,
+  "openssh_pqc_99_pq_only": {
+    "file_found": true,
+    "kex_sntrup761_mlkem768_exact": true,
+    "ciphers_chacha20_aes256gcm_exact": true,
+    "macs_hmac_sha512_etm_exact": true,
+    "hostkeys_ed25519_exact": true,
+    "warn_weak_crypto_yes": true,
+    "overall_pass": true
+  },
+  "audited_elf64_binaries": [
+    {
+      "name": "iso_evidence_verifier",
+      "arch": "x86_64",
+      "bytes": 150824,
+      "sha256": "cb3d42c3e4cafc931269928bd8a29a951c054e13f3c07485ab153d28e20a16b1",
+      "sha512": "63d358574d9c7bead1726987d63a2db289b142ad560a69baa373db8866b6f58b88d2113277fa71f53aaa582a4aa5da474a598bd9af3717a3cebde56f0c396666",
+      "dt_needed_count": 3,
+      "dt_needed": ["libstdc++.so.6", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 78,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    },
+    {
+      "name": "kolmogorov_dumitrescu_metrology_verifier",
+      "arch": "x86_64",
+      "bytes": 71552,
+      "sha256": "1464c2a0ff95a390f6c2a38bba405a2e6da521933bd2006de8869b8dabfdf625",
+      "sha512": "1ab05295d315a6c7fa42472a6b3f95f9a81928abf2afda69d37037fd536f5a5e4a37b6ad9ecbd8a0fe4a2dc09e6d4a3184af9d964ec613874710966f3c5af5fe",
+      "dt_needed_count": 4,
+      "dt_needed": ["libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 54,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    },
+    {
+      "name": "iso_conformance_pdf",
+      "arch": "x86_64",
+      "bytes": 113856,
+      "sha256": "24b57a4b4343cbc3c292e2208657be6b7f033201518d57bd69d1d775e43576fd",
+      "sha512": "634f53a6d71e5639f77eabcd853b2bd0a50f8d2ae525a683961cbd41bb319681428e4cdac4df1b19f0960c50b95e0d9876a121e7a5a08fb0e2451b4958f93ba0",
+      "dt_needed_count": 4,
+      "dt_needed": ["libstdc++.so.6", "libm.so.6", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 58,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    }
+  ],
+  "overall_status": "PASS"
+}
