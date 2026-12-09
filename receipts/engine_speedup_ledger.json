@@ -1,0 +1,186 @@
+{
+  "schema": "engine_speedup_ledger_v1",
+  "host_cpu": "AMD EPYC 7542",
+  "accelerator_pool": "3x AMD Radeon Instinct MI50 32GB (TP=3)",
+  "medgemma2_26b_a4b": {
+    "port": 8059,
+    "dsh_port": 3081,
+    "optimizations": [
+      "Packed GPU WHT128-HLUT4 centroids + v_dot2_f32_f16 (fdot2) dense and MoE kernels (59 kernels, 0 spills, 0 scratch)",
+      "Zero-copy GPU upload of pre-packed HLUT4 matrices (bypassing CPU dequantization)",
+      "Fused RMSNorm + Rademacher-WHT128 rotation",
+      "Double-buffered HostRingAllReduceSlot across TP=3 host worker threads",
+      "Dynamic Wave64 split-K causal attention up to 32 splits for 65536 context"
+    ],
+    "before_bf16": {
+      "max_ctx": 32768,
+      "vram_bytes": {
+        "gpu0": 22343282688,
+        "gpu2": 18981638144,
+        "gpu4": 18916360192,
+        "total": 60241281024
+      },
+      "sessions": [
+        {
+          "session_id": "session-648995f0-1cbd-4a16-b06f-e829b169625b",
+          "study": "Study-A-Part1",
+          "processed_input": 48937,
+          "ttft_ms": 457475,
+          "decode_tokens": 3220,
+          "decode_ms": 208264,
+          "decode_tok_s": 15.4611
+        },
+        {
+          "session_id": "session-f4db070e-f192-49fd-a734-c447cc84ca80",
+          "study": "Study-A-Part2",
+          "ttft_ms": 221324,
+          "decode_tokens": 4436,
+          "decode_ms": 267438,
+          "decode_tok_s": 16.5870
+        }
+      ]
+    },
+    "after_hlut4": {
+      "max_ctx": 65536,
+      "vram_bytes": {
+        "gpu0": 12030345216,
+        "gpu2": 8683241472,
+        "gpu4": 7991185408,
+        "total": 28704772096
+      },
+      "vram_reduction_pct": -52.35,
+      "context_multiplier": 2.0,
+      "kld_parity_long_ctx": {
+        "e4b_cos": 0.999999,
+        "e4b_sqnr_db": 56.90,
+        "a4b26b_cos": 0.999991,
+        "a4b26b_sqnr_db": 47.59
+      },
+      "sessions": [
+        {
+          "session_id": "session-ff6945f0-160a-4230-9710-5a9a84bb5ae9",
+          "study": "Study-B-Part1",
+          "prompt_tokens": 37553,
+          "decode_tokens": 2933,
+          "decode_ms": 182562,
+          "decode_tok_s": 16.0658
+        },
+        {
+          "session_id": "session-5c3025e1-1612-4d98-be84-1c4e0a3a0290",
+          "study": "Study-B-Part2",
+          "prompt_tokens": 31543,
+          "decode_tokens": 2797,
+          "decode_ms": 157897,
+          "decode_tok_s": 17.7141
+        }
+      ]
+    }
+  },
+  "lingsante_3_1_air_vl": {
+    "port": 8058,
+    "dsh_port": 3081,
+    "max_seq_len": 131072,
+    "vram_bytes": {
+      "gpu0": 26185293824,
+      "gpu2": 25918431232,
+      "gpu4": 26185043968,
+      "total": 78288769024
+    },
+    "optimizations": [
+      "k_kda_fused_recurrent 16-column-block CU saturation (16xH blocks) with scalar-register state caching (1x HBM2 read + 1x write, 0 scratch)",
+      "Fused QKV3 BF16 GEMV + fused QKV3 conv1d_silu_step across 35 KDA layers (-140 launches/token)",
+      "Fused M=1 Gate+Up+SwiGLU kernel across 40 shared MoE + 2 dense MLP layers (-84 launches/token)",
+      "k_moe_m1_gu_swiglu_f32 256-entry LDS centroid-pair LUT + 8-row/block layout",
+      "Zero-atomic k_moe_m1_down_fdot2 fusing active experts per output block with LDS centroid LUT (-839k atomicAdds/token)",
+      "M=1 BF16 GEMV LDS16-row broadcast + small-N multi-warp dispatch",
+      "Coalesced uint4 + LDS MLA q_abs (128) & v_uv_gate (512) kernels + exp2f (v_exp_f32) 96-split Wave64 causal attention (60 kernels total, 0 spills, 0 scratch, fdot2=264)"
+    ],
+    "before_baseline": {
+      "sessions": [
+        {
+          "session_id": "session-12511af6-0c81-4841-bc6b-d233c79a85bc",
+          "decode_tokens": 13861,
+          "decode_ms": 449012,
+          "decode_tok_s": 30.8700
+        },
+        {
+          "session_id": "session-ddd1906d-ea51-4ede-867b-1ff804e88e41",
+          "decode_tokens": 6726,
+          "decode_ms": 192523,
+          "decode_tok_s": 34.9361
+        }
+      ]
+    },
+    "after_optimized": {
+      "target_decode_tok_s": 38.5,
+      "measured_decode_tok_s_step1_10k": 45.8247,
+      "measured_decode_tok_s_multi_step_30k": 42.6093,
+      "measured_decode_tok_s_60k_3step": 38.3326,
+      "measured_decode_tok_s_106k_4step": 35.6290,
+      "measured_sessions": [
+        {
+          "session_id": "session-59a71c3b-4ec9-4247-8442-18fb5bb508be",
+          "note": "Turn 1 Step 1 10K-ctx multimodal decode (clean Turn 1 completed)",
+          "decode_tokens": 2459,
+          "decode_ms": 53661,
+          "decode_tok_s": 45.8247
+        },
+        {
+          "session_id": "session-3a798e70-aed9-47c4-88d6-d7e570e2abb1",
+          "note": "20-step 30K-ctx decode",
+          "decode_tokens": 5490,
+          "decode_ms": 128845,
+          "decode_tok_s": 42.6093
+        },
+        {
+          "session_id": "session-dfec0f13-d2a0-4c62-9f7e-0fcd67cc752e",
+          "note": "Exported Study-AB Part 1: Step 1 44.97 tok/s (1642/36511ms); Steps 1-3 60K 38.33 tok/s (8038/209691ms); Steps 1-4 up to 106K 35.63 tok/s (11197/314267ms)",
+          "decode_tokens": 11197,
+          "decode_ms": 314267,
+          "decode_tok_s": 35.6290,
+          "exported_zip": "dsh-session-dfec0f13-d2a0-4c62-9f7e-0fcd67cc752e-lingsante-study-ab-part1-sanitized.zip"
+        }
+      ],
+      "speedup_vs_30_87_pct": 48.44,
+      "status": "PASS"
+    }
+  },
+  "ernie_5_5_flash_preview": {
+    "port": 8052,
+    "model_id": "ERNIE-5.5-Flash-Preview-WHT128-HLUT4",
+    "topology": "SB-M5-P2-192G-ERNIE55-PREVIEW-HLUT4",
+    "max_kv": 1048576,
+    "dspark_block_size": 5,
+    "flashindexer_enabled": true,
+    "status": "wave2_complete",
+    "dspark_mtp": {
+      "cold_prefill_tok_s": 1015.20,
+      "cold_decode_tok_s": 46.97,
+      "warm_prefill_tok_s": 820.28,
+      "warm_decode_tok_s": 28.95,
+      "study_a_59k_decode_tok_s": 31.93,
+      "study_a_peak_warm_decode_tok_s": 33.83,
+      "spec_steps": 15732,
+      "spec_drafted": 77316,
+      "spec_accepted": 31899,
+      "acceptance_rate_pct": 41.26,
+      "total_prefill_tokens": 156609,
+      "total_decode_tokens": 48134,
+      "seq_len_peak": 106422
+    },
+    "study_b_post_patch_dspark": {
+      "session_id": "session-938b4af8-17c9-4ce2-ac2a-4a04b4abc0ad",
+      "warm_prefill_tok_s": 647.29,
+      "warm_decode_tok_s": 28.43,
+      "spec_steps": 6504,
+      "spec_drafted": 33253,
+      "spec_accepted": 14730,
+      "acceptance_rate_pct": 44.30,
+      "total_prefill_tokens": 69258,
+      "total_decode_tokens": 21435,
+      "seq_len_peak": 84375
+    },
+    "study_a_session_id": "session-83123878-9c2c-4132-ae4c-1150832ad28f",
+    "study_b_session_id": "session-938b4af8-17c9-4ce2-ac2a-4a04b4abc0ad"
+  }
+}

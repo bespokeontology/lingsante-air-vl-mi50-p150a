@@ -1,0 +1,66 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "lifecycles": [{ "phase": "build" }],
+    "component": {
+      "type": "application",
+      "bom-ref": "bespoke-ontology-zero-egress-daemon",
+      "name": "iso_evidence_verifier",
+      "licenses": [{ "license": { "id": "Apache-2.0" } }],
+      "hashes": [
+        { "alg": "SHA-256", "content": "ac93e127f53c4e69fbbe79e2b1a008fe8f24edfb3b03083dcdb3a5f48b64307f" },
+        { "alg": "SHA-512", "content": "28afcb1d29facca7296cac6d561410fe63aa7db561e86272bf8216f9770b56cab36c16fe5379750974358ceaebb0050604d29e0c145e23b1d3f612193cad6ad0" }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "SOUP-01",
+      "name": "glibc & host OS utilities (libc.so.6, libm.so.6)",
+      "scope": "required",
+      "description": "IEC 62304 SOUP-01: Host POSIX mmap, pread, loopback sockets, pthreads, and zero-egress base utilities (0 getaddrinfo imports)",
+      "hashes": [
+        { "alg": "SHA-256", "content": "4ebb1967c395ca547dcfeaeeab7a2819724604a331aede44e8a749a7e1a4628e" },
+        { "alg": "SHA-512", "content": "513070de3a6cfa77ba1cda2aa05c555f5128fd494782fdfbeed96c7982a1394c3ae8b5498c580979f7241591c7c0d9e548595b12f626f58f9ef62c3dfa8cef18" }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "SOUP-02",
+      "name": "gcc-cpp17-runtime (libstdc++.so.6, libgcc_s.so.1)",
+      "scope": "required",
+      "description": "IEC 62304 SOUP-02: ISO C++17 & OpenMP standard runtime library (-Wall -Wextra -Werror, 64-bit pointer strides)",
+      "hashes": [
+        { "alg": "SHA-256", "content": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128" },
+        { "alg": "SHA-512", "content": "6d639f6f3f023c6530720e0038d89f0a8371586cba35ec38cb70b1b15c9f8773f5c0b71aadc2f04c743638e33fe7d0144131325ffa41f8013feb1da6b527c33f" }
+      ]
+    },
+    {
+      "type": "operating-system",
+      "bom-ref": "SOUP-03",
+      "name": "linux-kernel-device-interfaces (/dev/kfd, /dev/dri, /dev/tenstorrent, nvidia.ko)",
+      "scope": "required",
+      "description": "IEC 62304 SOUP-03: Scoped accelerator BAR/DMA aperture & EDAC/AER hardware error counters"
+    },
+    {
+      "type": "library",
+      "bom-ref": "SOUP-04",
+      "name": "silicon-vendor-device-runtime (libamdhip64.so / libtt_metal.so / libcudart.so)",
+      "scope": "required",
+      "description": "IEC 62304 SOUP-04: Verified device kernel dispatch (STACK:0 LOCAL:0, MathFidelity::HiFi4, MC32 triad)",
+      "hashes": [
+        { "alg": "SHA-256", "content": "02b33732841c8a45dce29c1e810295c73ecd5993d7caa2c880c9c20ba47c1eb8" },
+        { "alg": "SHA-512", "content": "c710520b83c423c2e62907bda1700e229968eb93d89692c569a42099296a532b2edbcfd266299d6c34bbc75b32db58d15cd415159807f7f4e46d8d4b68c545b8" }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "bespoke-ontology-zero-egress-daemon",
+      "dependsOn": ["SOUP-01", "SOUP-02", "SOUP-03", "SOUP-04"]
+    }
+  ]
+}
