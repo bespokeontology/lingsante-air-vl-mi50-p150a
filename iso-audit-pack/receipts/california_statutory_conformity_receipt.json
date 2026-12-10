@@ -1,0 +1,13 @@
+{
+  "schema": "bespoke-ontology.california-statutory-conformity.v2",
+  "document_path": "iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md",
+  "document_bytes": 31857,
+  "document_sha512": "f6d19024c34957d7f2bc3df9c9e8eec021012371d225140dbc1d164cfa9651fbb6f2ef4ed371ce4e37e387b16ce3d474147ddea66268c4172ab2699f0a57db98",
+  "iso_receipt_sha512": "6ee028ab4576ad1c75c6cef1859c995585e68eea39ef5b24809c0e3e2f89da532c522a2a56c62d7707c1dc2ed9ad181660e2439c25921a031077d3abcf890836",
+  "ab2013_section_3111_items_verified": 12,
+  "sb942_offline_detector_cli": "--verify-sb942",
+  "standards_crosswalk_count": 22,
+  "gates_passed": 16,
+  "gates_total": 16,
+  "overall_pass": true
+}

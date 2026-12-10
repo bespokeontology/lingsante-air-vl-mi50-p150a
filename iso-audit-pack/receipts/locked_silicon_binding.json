@@ -1,0 +1,21 @@
+{
+  "repository": "bespokeontology/lingsante-air-vl-mi50-p150a",
+  "release_tag": "v1.0.1-iso-kolmogorov-dumitrescu",
+  "model": "inclusionAI/LingSante-3.1-air-VL",
+  "source_receipt": "receipts/engine_speedup_ledger.json",
+  "source_receipt_sha256": "64103c6008f7dc4e27a145072364c57b29fc611b40d0deedd7f25d620198324f",
+  "kvblk_receipt": "receipts/kvblk_hotswap_lingsante.json",
+  "kvblk_receipt_sha256": "0efab145ffc6ca03bc57cf75f8abd4b5deb356bd7a035e394104fee50c535e9f",
+  "tpu_v6e8_bf16_oracle_gib": 232.56,
+  "local_hlut4_vram_gib": 66.0,
+  "measured_decode_tok_s_step1_10k": 45.8247,
+  "measured_decode_tok_s_multi_step_30k": 42.6093,
+  "measured_decode_tok_s_60k_3step": 38.3326,
+  "measured_decode_tok_s_106k_4step": 35.6290,
+  "kvblk_seq_len": 23246,
+  "kvblk_boundary_cos": 1.0,
+  "kvblk_tamper_fail_closed": true,
+  "aer_total": 0,
+  "edac_ue": 0,
+  "cloud_spend_usd": 0.0
+}
