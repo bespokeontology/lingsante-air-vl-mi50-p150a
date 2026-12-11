@@ -1,0 +1,37 @@
+{
+  "schema": "bespoke-ontology.stage10c-lingsante-vit-audit-receipt.v1",
+  "model": "inclusionAI/LingSante-3.1-air-VL",
+  "precision": "WHT128-HLUT4 + 27L BF16 ViT (3x 32 GiB AMD MI50 TP=3, 0 B P150A)",
+  "harness_port": 3081,
+  "fe_port": 8058,
+  "compactions": 0,
+  "multimodal_vit_active": true,
+  "img_count": 1,
+  "vis_tokens": 640,
+  "peak_prompt_tokens": 54199,
+  "sustained_decode_tok_s": 40.8,
+  "total_jsonl_events": 24004,
+  "sanitized_session_bytes": 14923278,
+  "sanitized_session_audit": "16/16 PASS (ernie55_sanitize_session v2.3)",
+  "sanitized_session_sha256": "8f7eec8d2e01cdf38ba39f1f641c3af3c454bd7851fa623a78760dceb84ea232",
+  "companion_medgemma2_sanitized_session_sha256": "f999ec2192b0c12cf78ebedcb64fb37085bc0de2e5f3c1da9d56167246b035e3",
+  "inspected_plate_basename": "plate_05_stage10c_purinergic_afk.png",
+  "inspected_plate_sha256": "ce349a0d57b366738fc0d7a6abaf8fdfc100b361de6e1f1bfe2a54d7b89d7b36",
+  "inspected_inputs": [
+    "plate_05_stage10c_purinergic_afk.png",
+    "stage10c_treg_purinergic_focus.tsv",
+    "stage10c_concordance_compact_for_lingsante.json",
+    "stage10c_treg_and_immune_table.tsv"
+  ],
+  "drain_verification": {
+    "method": "/v1/shutdown + SIGTERM",
+    "post_drain_mi50_vram_pct": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "tt_open_fds": 0
+  }
+}

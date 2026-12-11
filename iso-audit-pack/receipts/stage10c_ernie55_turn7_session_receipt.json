@@ -1,0 +1,27 @@
+{
+  "schema": "bespoke-ontology.stage10c-ernie55-turn7-session-receipt.v1",
+  "session_id": "session-0b9c628f-4032-45b5-ac86-3bc1523f6085",
+  "turns_completed": 7,
+  "compactions": 0,
+  "peak_live_tokens": 471983,
+  "nvme_kvblk_restore_tokens": 440320,
+  "nvme_kvblk_restore_ms": 503.79,
+  "nvme_kvblk_restore_tok_s": 874016,
+  "turn7_peak_decode_tok_s": 37.76,
+  "turn7_chunk_prefill_tok_s": 624,
+  "total_jsonl_events": 116626,
+  "sanitized_session_bytes": 74533473,
+  "sanitized_session_sha256": "4b01b6d148ba44bc6c5d41846b0aed10252a48d1597d4b93eef067b74d0afffe",
+  "sanitizer_verdict": "16/16 PASS (ernie55_sanitize_session v2.3)",
+  "drain_verified": {
+    "tt_open_fds": 0,
+    "mi50_vram_pct": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "aer_total": 0
+  }
+}

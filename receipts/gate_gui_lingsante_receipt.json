@@ -1,0 +1,99 @@
+{
+  "compactions": 0,
+  "dsh_port": 3081,
+  "fe_port": 8058,
+  "kvblk": {
+    "after_turn": 4,
+    "kvblk_boundary_cos": 1,
+    "kvblk_bytes": 264389776,
+    "kvblk_layers": 42,
+    "kvblk_seq_len": 23246,
+    "lane": "lingsante",
+    "load_http": 200,
+    "ok": true,
+    "port": 8058,
+    "reloaded_payload_crc32c": 2334022688,
+    "resave_http": 200,
+    "reset_http": 200,
+    "save_http": 200,
+    "schema": "uveitis_kvblk_hotswap_lingsante_v1",
+    "session_id": "session-12511af6-0c81-4841-bc6b-d233c79a85bc",
+    "sse42_header_crc32c_ok": true,
+    "sse42_payload_crc32c_ok": true,
+    "sse42_roundtrip_bit_exact": true,
+    "tamper_fail_closed": true,
+    "tamper_load_http": 400,
+    "warm_payload_crc32c": 2334022688
+  },
+  "lane": "lingsante",
+  "max_seq_len": 32768,
+  "model": "lingsante-3.1-air-vl",
+  "mrope_section": [
+    8,
+    12,
+    12
+  ],
+  "prefill_chunk_tokens": 512,
+  "provider": "lingsante-3.1-air-vl",
+  "sanitized_zip": "dsh-session-12511af6-0c81-4841-bc6b-d233c79a85bc-lingsante-sanitized.zip",
+  "schema": "uveitis_gate_gui_lingsante_receipt_v1",
+  "session_id": "session-12511af6-0c81-4841-bc6b-d233c79a85bc",
+  "turns": [
+    {
+      "assistant_reasoning_bytes": 6847,
+      "assistant_text_bytes": 3884,
+      "compactions": 0,
+      "has_image_attachment": true,
+      "pressure_tokens": 8149,
+      "turn": 1,
+      "wall_ms": 189977.3858
+    },
+    {
+      "assistant_reasoning_bytes": 5460,
+      "assistant_text_bytes": 3425,
+      "compactions": 0,
+      "has_image_attachment": false,
+      "pressure_tokens": 12748,
+      "turn": 2,
+      "wall_ms": 100895.3762
+    },
+    {
+      "assistant_reasoning_bytes": 5705,
+      "assistant_text_bytes": 7266,
+      "compactions": 0,
+      "has_image_attachment": false,
+      "pressure_tokens": 16489,
+      "turn": 3,
+      "wall_ms": 138454.5608
+    },
+    {
+      "assistant_reasoning_bytes": 2465,
+      "assistant_text_bytes": 4167,
+      "compactions": 0,
+      "has_image_attachment": false,
+      "pressure_tokens": 21875,
+      "turn": 4,
+      "wall_ms": 135513.8443
+    },
+    {
+      "assistant_reasoning_bytes": 5509,
+      "assistant_text_bytes": 5961,
+      "compactions": 0,
+      "has_image_attachment": false,
+      "pressure_tokens": 23533,
+      "turn": 5,
+      "wall_ms": 453232.0345
+    },
+    {
+      "assistant_reasoning_bytes": 2685,
+      "assistant_text_bytes": 4773,
+      "compactions": 0,
+      "has_image_attachment": false,
+      "pressure_tokens": 26683,
+      "turn": 6,
+      "wall_ms": 64731.03698
+    }
+  ],
+  "vit_depth": 27,
+  "zip_bytes": 17861553
+}

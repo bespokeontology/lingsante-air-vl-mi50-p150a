@@ -1,0 +1,42 @@
+{
+  "schema": "bespoke-ontology.iso-technical-evidence.v1",
+  "controls_verified": [
+    "ISO/IEC 27001:2022 A.8.12",
+    "ISO/IEC 27001:2022 A.8.24",
+    "ISO/IEC 27001:2022 A.8.28",
+    "ISO/IEC 42001:2023 A.4.4",
+    "ISO/IEC 42001:2023 A.7.5",
+    "IEC 62304 Clause 5.1.7 Minimal-SOUP",
+    "NIST FIPS 205 Hash-Tree Manifest Integrity"
+  ],
+  "nist_fips_180_4_kat_pass": true,
+  "stateless_hash_tree_slhdsa_kat_pass": true,
+  "slhdsa_merkle_root": "14b404cac2ada4fbfd4992374bb002a16f0422edba8c4ea463f7ea0298d2bbf5",
+  "negative_contraband_elf_test_pass": true,
+  "openssh_pqc_99_pq_only": {
+    "file_found": true,
+    "kex_sntrup761_mlkem768_exact": true,
+    "ciphers_chacha20_aes256gcm_exact": true,
+    "macs_hmac_sha512_etm_exact": true,
+    "hostkeys_ed25519_exact": true,
+    "warn_weak_crypto_yes": true,
+    "overall_pass": true
+  },
+  "audited_elf64_binaries": [
+    {
+      "name": "lingsante_vl_fe",
+      "arch": "x86_64",
+      "bytes": 982904,
+      "sha256": "3eb3c8e937292de210ebae2e1ac3ebccd9768e81c1a804a2885a095edb0f6dd0",
+      "sha512": "2be8ffd0ef3a866fa9110a3aa6ab5e56f77b7a43ad4a118a731c8e03686e2b76fdd87b70eb010232d1f25f1f636ee85c645774361af70b567fd913cb898b7adb",
+      "dt_needed_count": 9,
+      "dt_needed": ["libamdhip64.so.5", "librocblas.so.3", "libpcre2-8.so.0", "libz.so.1", "libstdc++.so.6", "libm.so.6", "libgomp.so.1", "libgcc_s.so.1", "libc.so.6"],
+      "undefined_dynsym_count": 230,
+      "forbidden_libs_count": 0,
+      "unmapped_soup_libs_count": 0,
+      "forbidden_symbols_count": 0,
+      "zero_egress_pass": true
+    }
+  ],
+  "overall_status": "PASS"
+}
