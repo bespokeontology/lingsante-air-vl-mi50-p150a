@@ -1,0 +1,418 @@
+{
+  "exec_mode": "live",
+  "feature_filter": "all",
+  "feature_matrix": {
+    "F01": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F02": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F03": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F04": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F05": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F06": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F07": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F08": {
+      "t1_passed": 5,
+      "t1_total": 5,
+      "t2_passed": 5,
+      "t2_total": 5
+    },
+    "F09": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F10": {
+      "t1_passed": 4,
+      "t1_total": 4,
+      "t2_passed": 5,
+      "t2_total": 5
+    },
+    "F11": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F12": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F13": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    },
+    "F14": {
+      "t1_passed": 0,
+      "t1_total": 0,
+      "t2_passed": 0,
+      "t2_total": 0
+    }
+  },
+  "milestone_filter": "M4",
+  "results": [
+    {
+      "duration_ms": 3427.854677,
+      "evidence": "make: Entering directory './lingsante-air-vl'\n/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -fPIC -std=c++17 -O3 --offload-arch=gfx906 -fno-gpu-rdc -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-command-line-argument -ffile-prefix-map=./lingsante-air-vl=. -fmacro-prefix-map=./lingsante-air-vl=. -Isrc -Imi50 --cuda-device-only -S mi50/ls_hlut4_kernels.hip -o build/ls_hlut4_kernels.s\n/opt/rocm/bin/hipcc --gcc-install-dir=/usr/lib/gcc/x86_64-linux-gnu/11 -fPIC -std=c++17 -O3 --offload-arch=gfx906 -fno-gpu-rdc -Wall -Wextra -Werror -Wno-unused-parameter -Wno-unused-command-line-argument -ffile-prefix-map=./lingsante-air-vl=. -fmacro-prefix-map=./lingsante-air-vl=. -Isrc -Imi50 --cuda-device-only -S mi50/ls_core_kernels.hip -o build/ls_core_kernels.s\n=== ISA AUDIT build/ls_hlut4_kernels.s ===\n  kernels=27 NZ=0 SPILL=0 TRIG=0 SLC=0 FDOT2=232\n=== ISA AUDIT build/ls_core_kernels.s ===\n  kernels=24 NZ=0 SPILL=0 TRIG=0 SLC=0 FDOT2=0\n  PYCNT=0 TOTAL_FDOT2=232\n=== GFX906 ISA AUDIT & ZERO-PYTHON CHECK PASSED 100% ===\nmake: Leaving directory './lingsante-air-vl'\n",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 0,
+      "id": "T1-F08-01",
+      "message": "lingsante_vl_fe ELF + audit-gfx906 PASS",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 0.676551,
+      "evidence": "{\"object\":\"list\",\"data\":[{\"id\":\"lingsante-3.1-air-vl\",\"object\":\"model\",\"owned_by\":\"bespoke-ontology\"}]}",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T1-F08-02",
+      "message": ":8058 /health and /v1/models OK",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 6003.932395,
+      "evidence": "frames=125",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T1-F08-03",
+      "message": ":8058 SSE completed with [DONE]",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 9411.151099,
+      "evidence": "frames=75",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T1-F08-04",
+      "message": ":8058 ViT + tools SSE completed",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 2005.819884,
+      "evidence": "{\"ok\":true,\"path\":\"/tmp/uveitis_e2e_au8koj/test_lingsante.kvblk\"}",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T1-F08-05",
+      "message": ":8058 .kvblk save/reset/load round-trip OK",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 0.227073,
+      "evidence": "providers=18",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T1-F10-01",
+      "message": "settings.yaml mode 0600 and valid providers block",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 0.180579,
+      "evidence": "lingsante-3.1-air-vl",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T1-F10-02",
+      "message": "lingsante-3.1-air-vl registered in settings.yaml",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 0.177713,
+      "evidence": "3/3 intact",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T1-F10-04",
+      "message": "ERNIE-5.5 (:8052) and Nanbeige (:8043/:8044) preserved",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 1.754112,
+      "evidence": "HTTP 200",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 200,
+      "id": "T1-F10-05",
+      "message": ":3081 DeepSeek Web Harness returned HTTP 200",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 1
+    },
+    {
+      "duration_ms": 28.770218,
+      "evidence": "Error: invalid --port '99999' (expected 1..65535)\n",
+      "exec_mode": "OFFLINE",
+      "exit_code": 2,
+      "feature": "F08",
+      "http_status": 0,
+      "id": "T2-F08-01",
+      "message": "lingsante_vl_fe rejected --port 99999 cleanly",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 1.564818,
+      "evidence": "400+400->200",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 400,
+      "id": "T2-F08-02",
+      "message": ":8058 rejected malformed/empty messages with 400",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.913923,
+      "evidence": "{\"error\":{\"message\":\"Image decode error: Invalid base64 payload in data URI\",\"type\":\"invalid_request_error\"}}",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 400,
+      "id": "T2-F08-03",
+      "message": ":8058 rejected corrupt Base64 PNG with 400 and survived",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.768118,
+      "evidence": "{\"error\":{\"message\":\"Cannot open kvblk file: /tmp/uveitis_e2e_missing_nonexistent.kvblk\",\"type\":\"invalid_request_error\"}}",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 400,
+      "id": "T2-F08-04",
+      "message": ":8058 rejected missing .kvblk with 400",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.98351,
+      "evidence": "{\"error\":{\"message\":\"kvblk file smaller than header\",\"type\":\"invalid_request_error\"}}",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 400,
+      "id": "T2-F08-05",
+      "message": ":8058 rejected corrupt 64-byte .kvblk with 400",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.208199,
+      "evidence": "mode=0644",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T2-F10-01",
+      "message": "Insecure 0644 settings.yaml permission detected",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.192892,
+      "evidence": "detected",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T2-F10-02",
+      "message": "MISSING_REQUIRED_PROVIDER: nanbeige-p150 detected",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.177944,
+      "evidence": "http://127.0.0.1:8050/v1",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T2-F10-03",
+      "message": "Detected wrong port :8050 instead of :8058",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.178265,
+      "evidence": "has_image=false",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T2-F10-04",
+      "message": "MISSING_IMAGE_INPUT_CAPABILITY flagged cleanly",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 0.176251,
+      "evidence": "1024",
+      "exec_mode": "OFFLINE",
+      "exit_code": 0,
+      "feature": "F10",
+      "http_status": 0,
+      "id": "T2-F10-05",
+      "message": "Detected maxRequestImageBytes < 20971520",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 2
+    },
+    {
+      "duration_ms": 5751.798016,
+      "evidence": "{\"ok\":true,\"path\":\"/tmp/uveitis_e2e_CUOnNz/vit_ctx.kvblk\"}",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T3-07",
+      "message": ":8058 ViT + .kvblk hot-swap sequence OK",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 3
+    },
+    {
+      "duration_ms": 0.740708,
+      "evidence": "lingsante-3.1-air-vl",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T3-08",
+      "message": "settings.yaml model ID matches :8058 /v1/models",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 3
+    },
+    {
+      "duration_ms": 8803.336522,
+      "evidence": "200+200",
+      "exec_mode": "LIVE",
+      "exit_code": 0,
+      "feature": "F08",
+      "http_status": 200,
+      "id": "T3-11",
+      "message": ":8057 -> :8058 tool-augmented synthesis completed",
+      "milestone": "M4",
+      "status": "PASS",
+      "tier": 3
+    }
+  ],
+  "root_dir": "/data/uveitis-triad-20261203",
+  "schema_version": "uveitis-triad-e2e-v1",
+  "summary": {
+    "failed": 0,
+    "passed": 22,
+    "skipped_mode": 0,
+    "skipped_offline": 0,
+    "skipped_precondition": 0,
+    "total_selected": 22,
+    "wall_ms": 35441.97604
+  },
+  "tier_counts": {
+    "t1": {
+      "failed": 0,
+      "passed": 9,
+      "skipped": 0,
+      "total": 9
+    },
+    "t2": {
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0,
+      "total": 10
+    },
+    "t3": {
+      "failed": 0,
+      "passed": 3,
+      "skipped": 0,
+      "total": 3
+    },
+    "t4": {
+      "failed": 0,
+      "passed": 0,
+      "skipped": 0,
+      "total": 0
+    }
+  },
+  "tier_filter": "all",
+  "timestamp_utc": "2026-12-03T19:24:56Z"
+}

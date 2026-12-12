@@ -1,0 +1,14 @@
+{
+  "schema": "bespoke-ontology.stage15-dhf-replay.v1",
+  "release_tag": "v1.9.5-stage15-kolmogorov-dumitrescu",
+  "total_lines": 132927,
+  "total_bytes": 86243317,
+  "turns_observed": 8,
+  "turns_completed": 8,
+  "reasoning_blocks": 209,
+  "reasoning_stream_events": 33607,
+  "tool_calls": 413,
+  "compactions": 0,
+  "session_jsonl_sha512": "4a9bae42a450e36ae294dd1bda69d512277dcfcd7ca96173e3ac898d2d8568d09abd18d41abb778de1098c67e2c3e6200574ba25400445b25105c4b921f3ceac",
+  "replay_md_sha512": "083669f994722df4d2132c7c0ecda0267d5b9b2941c96a8d0a7409f7a7d222e9bfee1599c940499dc81cb5d02b91bef8689d180bf71e155358b9dd6cc622798e"
+}

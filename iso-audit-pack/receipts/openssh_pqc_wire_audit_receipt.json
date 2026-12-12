@@ -1,0 +1,19 @@
+{
+  "schema": "bespoke-ontology.openssh-pqc-loopback-wire-audit.v1",
+  "normative_controls": ["ISO/IEC 27001:2022 A.8.24", "ISO/IEC 27001:2022 A.8.28"],
+  "host_openssh_version": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.18, OpenSSL 3.0.2 15 Mar 2022",
+  "staged_profile": "iso-audit-pack/ssh/99-pq-only.conf",
+  "staged_kex_openssh_10_plus": "sntrup761x25519-sha512@openssh.com,mlkem768x25519-sha256",
+  "host_supported_sntrup761": true,
+  "host_supported_mlkem768": false,
+  "active_loopback_kex": "sntrup761x25519-sha512@openssh.com",
+  "loopback_bind": "127.0.0.1:49205",
+  "unprivileged_ephemeral_sshd_torn_down": true,
+  "wire_tests": [
+    {"name": "classical_ecdh_nistp256", "kex": "ecdh-sha2-nistp256", "expected": "REJECT", "exit_code": 255, "rejected_fail_closed": true, "strict_kex_marker_offered": true, "transcript": "Unable to negotiate with 127.0.0.1 port 49205: no matching key exchange method found. Their offer: sntrup761x25519-sha512@openssh.com, kex-strict-s-v00 (openssh.com strict-KEX marker)"},
+    {"name": "classical_dh_group14_sha256", "kex": "diffie-hellman-group14-sha256", "expected": "REJECT", "exit_code": 255, "rejected_fail_closed": true, "strict_kex_marker_offered": true, "transcript": "Unable to negotiate with 127.0.0.1 port 49205: no matching key exchange method found. Their offer: sntrup761x25519-sha512@openssh.com, kex-strict-s-v00 (openssh.com strict-KEX marker)"},
+    {"name": "classical_curve25519_non_pq", "kex": "curve25519-sha256", "expected": "REJECT", "exit_code": 255, "rejected_fail_closed": true, "strict_kex_marker_offered": true, "transcript": "Unable to negotiate with 127.0.0.1 port 49205: no matching key exchange method found. Their offer: sntrup761x25519-sha512@openssh.com, kex-strict-s-v00 (openssh.com strict-KEX marker)"},
+    {"name": "hybrid_pq_sntrup761x25519", "kex": "sntrup761x25519-sha512@openssh.com", "expected": "ACCEPT", "exit_code": 0, "accepted_and_executed": true, "kex_line": "debug1: kex: algorithm: sntrup761x25519-sha512@openssh.com", "cipher_line": "debug1: kex: client->server cipher: chacha20-poly1305@openssh.com MAC: <implicit> compression: none", "hostkey_line": "debug1: kex: host key algorithm: ssh-ed25519"}
+  ],
+  "overall_status": "PASS"
+}
