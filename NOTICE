@@ -1,0 +1,30 @@
+LingSante-3.1-air-VL Pure-C++17 & gfx906 HIP Inference Engine (WHT128-HLUT4 + BF16)
+SPDX-License-Identifier: Apache-2.0
+Copyright 2026 bespoke ontology (the kitchen)
+
+Licensed under the Apache License, Version 2.0 (the "License").
+
+This product includes software, configuration, tokenizer assets, and model
+weights derived from inclusionAI/LingSante-3.1-air-VL (bailing_moe_v3_vl):
+  Copyright 2026 Ant Group / inclusionAI. All Rights Reserved.
+  Licensed under the MIT License.
+
+Co-authorship Attribution:
+  Pure-C++17 runtime, zero-scratch gfx906 HIP kernels (KDA, Absorbed Gated MLA
+  with 3D M-RoPE [8,12,12], planar SoA WHT128-HLUT4 fdot2 512-expert MoE with
+  once-per-layer LDS WHT128 and Wave64 VGPR centroid pinning, 27L ViT),
+  ling3 streaming parser, 3-tier CRC32C .kvblk state/KV cache, P150A static
+  L1 SRAM layout, and Zero-PII release verification tools co-authored by
+  bespoke ontology (the kitchen) and Google DeepMind / Gemini (Gemini Carbon &
+  Gemini Neon & Antigravity).
+
+Modification Notice (Apache License, Version 2.0, Section 4(b)):
+  All 40 MoE layers (L02..L41, 512 routed experts per layer = 20,480 experts,
+  61,440 matrices, 943,718,400 1x128 blocks) of inclusionAI/LingSante-3.1-air-VL
+  are quantized via FP64 Cholesky LDLQ WHT128-HLUT4 into a 64-byte planar SoA
+  layout (PackedBlockIndices64 64 B + scale_f16 2 B + MatrixHlut4Header64 64 B,
+  monotonic 0..15 Lloyd-Max centroids, 2.9006 MiB/expert, 58.0115 GiB routed)
+  with exact per-layer SwiGLU limit clamping. All spine tensors (embeddings,
+  L00..L01 dense MLPs, 35 KDA layers, 7 Gated MLA layers, 40 shared experts,
+  40 routers, model.norm, lm_head, and 27L 1152-dim ViT + linear_proj =
+  7.5520 GiB) are preserved lossless in BF16/FP32 (65.5635 GiB total).

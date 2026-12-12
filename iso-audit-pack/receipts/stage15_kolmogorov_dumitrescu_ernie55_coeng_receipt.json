@@ -1,0 +1,248 @@
+{
+  "schema": "bespoke-ontology.stage15-coengineering-receipt.v1",
+  "receipt_id": "stage15-kolmogorov-dumitrescu-ernie55-coeng-7turn",
+  "release_tag": "v1.9.5-stage15-kolmogorov-dumitrescu",
+  "generated_utc": "2026-12-12T20:10:05Z",
+  "execution_policy": "GUI_ONLY_3081_NO_HEADLESS_BENCH",
+  "session": {
+    "dhf_session_id": "8b796574-fb74-462e-ba00-9fa5b71e33d0",
+    "turns": 7,
+    "compactions": 0,
+    "uncompacted_reasoning_preserved": true,
+    "gui": "visible :3081 session (no headless /v1/completions loops)",
+    "topology": "SB-M5-P2-192G-ERNIE55-PREVIEW-HLUT4",
+    "total_vram_gib": 192,
+    "silicon": {
+      "mi50_count": 5,
+      "p150a_count": 2,
+      "p150_attached": true
+    }
+  },
+  "live_health": {
+    "captured_from": "GET /health (read-only)",
+    "ddr4_expert_spill_bytes": 0,
+    "p150_attached": true,
+    "max_kv": 1048576,
+    "seq_len": 446197,
+    "kvblk_ddr4_used": 585,
+    "kvblk_ddr4_slots": 2048,
+    "ctx_read_tier": "VRAM",
+    "ctx_read_tokens": 443541,
+    "p150_mxint8_prefill_calls": 2896,
+    "stage3_moe_coalesce_calls": 336840,
+    "p150_strassen49_l1_kib_m64": 174.0,
+    "p150_strassen49_l1_kib_m256": 585.0,
+    "p150_mxint8_ring_bytes": 4325376,
+    "mi50_free_mib": [
+      634.0,
+      726.0,
+      584.0,
+      628.0,
+      1892.0
+    ]
+  },
+  "stage1a_1b_canonical_ingest": {
+    "engine_default": "kd_canonical",
+    "legacy_engine_selectable": "lam_static",
+    "eps_mirsky": 0.62,
+    "maximal_envelope": 1.35,
+    "inputs": {
+      "src/ernie55_tokenizer.cpp": {
+        "in_bytes": 96799,
+        "out_bytes": 67612,
+        "prune_pct": 30.1522,
+        "numerical_rank_r": 46,
+        "subspace_cond_kappa2": 1.000000000000001,
+        "qr_orthogonality_backward_err": 1.889617141606214e-16,
+        "anchor_lines_preserved": 125
+      },
+      "mi50/ernie55_core_kernels.hip": {
+        "in_bytes": 570796,
+        "out_bytes": 265934,
+        "prune_pct": 53.41,
+        "numerical_rank_r": 48,
+        "subspace_cond_kappa2": 1.000000000000001,
+        "qr_orthogonality_backward_err": 1.928807749937325e-16,
+        "anchor_lines_preserved": 513
+      },
+      "mi50/ernie55_runtime.cpp": {
+        "in_bytes": 752944,
+        "out_bytes": 600355,
+        "prune_pct": 20.2657,
+        "numerical_rank_r": 48,
+        "subspace_cond_kappa2": 1.000000000000001,
+        "qr_orthogonality_backward_err": 1.928807749937325e-16,
+        "anchor_lines_preserved": 215
+      },
+      "build/stage15_verify/cluster_expr.tsv": {
+        "in_bytes": 371256,
+        "out_bytes": 48766,
+        "prune_pct": 86.8646,
+        "numerical_rank_r": 48,
+        "subspace_cond_kappa2": 1.000000000000001,
+        "qr_orthogonality_backward_err": 1.928807749937325e-16,
+        "anchor_lines_preserved": 1
+      }
+    },
+    "lam_static_baseline_prune_pct": 16.395,
+    "s0_chat_prefix_subspace_reset": "reset_subspace_keep_warm_slabs()",
+    "prior_kvblk_positions_invalidated": 0
+  },
+  "stage1c_cylinder_bpe_24thr": {
+    "max_threads": 24,
+    "token_divergence": 0,
+    "inputs": {
+      "runtime_cpp": {
+        "bytes": 750761,
+        "tokens": 207592,
+        "divergence": 0,
+        "legacy_ms": 8212.06,
+        "cold_par_ms": 19.985,
+        "warm_par_ms": 0.436,
+        "one_line_edit_ms": 4.409,
+        "slabs_16k": 46
+      },
+      "core_kernels_hip": {
+        "bytes": 571487,
+        "tokens": 202472,
+        "divergence": 0,
+        "legacy_ms": 9256.363,
+        "cold_par_ms": 23.852,
+        "warm_par_ms": 0.224,
+        "one_line_edit_ms": 5.505,
+        "slabs_16k": 35
+      },
+      "cluster_expr_tsv": {
+        "bytes": 371256,
+        "tokens": 229625,
+        "divergence": 0,
+        "legacy_ms": 17473.619,
+        "cold_par_ms": 54.822,
+        "warm_par_ms": 0.18,
+        "one_line_edit_ms": 37.533,
+        "slabs_16k": 23
+      }
+    }
+  },
+  "stage2_p150a": {
+    "l1_cb0_cb6_m64_kib": 174.0,
+    "l1_cb0_cb6_m256_kib": 585.0,
+    "strassen49_mac_ratio": 0.7722,
+    "strassen49_classical_diff_bits": 0,
+    "strassen49_prefix_leak_bits": 0,
+    "mxint8_ring_bytes": 4325376,
+    "mxint8_compression_ratio": 1.9394,
+    "mxint8_min_cosine": 0.99998307,
+    "mxint8_decode_m_le_8_lossless_bf16": true,
+    "decode_traces_precaptured": "27/27"
+  },
+  "stage3_gfx906": {
+    "post_turn3_source_gates": "18/18 PASS",
+    "isa_audit_total_kernels": 359,
+    "isa_audit_scratch_gt_0": 0,
+    "isa_audit_spills": 0,
+    "isa_audit_fdot2": 3936,
+    "radix_kth_k32_exact": true,
+    "radix_kth_sentinel": -1e+30,
+    "fi_180cta_b_sc": 5,
+    "fi_180cta_min_hist": 16417,
+    "fi_180cta_pages_skipped": 216,
+    "fi_180cta_pages_total": 256,
+    "fi_180cta_false_negatives": 0,
+    "fi_180cta_surviving_max_diff": 0.0,
+    "moe_318_row0_bit_exact": true,
+    "moe_318_pruned_p150_routes": 19,
+    "moe_318_max_orig_sum_err": 9.267e-08
+  },
+  "dual_build_reproducibility": {
+    "source_date_epoch": 1765152000,
+    "file_prefix_map": true,
+    "build_1_equals_build_2": true,
+    "tools": {
+      "california_statutory_verifier": "fecc336ffc933c0b1457c7516d02014e394006b5a0d8d281803f77821bbaae5a",
+      "ernie55_sanitize_session": "7e9677d9e7c2fd144cb4dea73902deffac6fda16a8a88f0c8ef31098b1e35481",
+      "iso_evidence_verifier": "fc60b148df6202081611fb35ddf25a714ef5424e733a3cb51c5025835319fd1e",
+      "stage15_turn4_harness": "55ec92628004707d45d6b62f2b392c598388eac9148edade2f88ee91178664eb",
+      "stage15_dhf_replay_sync": "36dec49a3acea0d4751fbaf886ec30e56560042bd882d843715a67ed59b00c99",
+      "stage15_post_turn3_verifier": "188733885ae553b6c4789284eb30c80ff980df84ca5d6e6e588fc5b675c6ea39"
+    },
+    "hardening": {
+      "elf_class": "ELF64",
+      "type": "DYN (PIE)",
+      "gnu_relro": true,
+      "bind_now": true,
+      "gnu_stack": "RW (non-executable)"
+    }
+  },
+  "california_statutory": {
+    "receipt": "california_statutory_conformity_receipt.json",
+    "gates_passed": 17,
+    "gates_total": 17,
+    "overall_pass": true,
+    "ab2013_items_verified": 12,
+    "dhf_zip_status": "verified",
+    "continuous_change_control_gates": [
+      "CC-1",
+      "CC-2",
+      "CC-3"
+    ],
+    "document_sha512_prefix": "5bc06d16ac123b9b692e349b2280978d"
+  },
+  "iso_technical_evidence": {
+    "receipt": "iso_technical_evidence_receipt.json",
+    "overall_status": "PASS",
+    "controls_verified": 7,
+    "standards_crosswalk_count": 22,
+    "audited_elf64_binaries": [
+      "iso_evidence_verifier",
+      "kolmogorov_dumitrescu_metrology_verifier",
+      "iso_conformance_pdf",
+      "california_statutory_verifier"
+    ],
+    "zero_egress_pass": true,
+    "full_relro_pass": true,
+    "nx_stack_pass": true,
+    "slhdsa_merkle_root": "14b404cac2ada4fbfd4992374bb002a16f0422edba8c4ea463f7ea0298d2bbf5",
+    "slhdsa_kat_pass": true
+  },
+  "nine_endpoint_sync": {
+    "verified": "9/9",
+    "status": "PASS",
+    "ref_ca17_sha512_prefix": "c998ac64946d461f",
+    "hf_yaml_tags": {
+      "ERNIE-5.5-Flash-Preview-WHT128-HLUT4": 68,
+      "CellGemma-E4B-WHT128-HLUT4": 54
+    },
+    "weight_shards_touched": 0
+  },
+  "hygiene": {
+    "python_files_repository": 0,
+    "zero_internal_canon_literals": true,
+    "zero_pii_host_paths": true,
+    "zero_usernames_or_personal_names": true,
+    "object_files_in_staging_view": 0,
+    "weight_shards_in_hf_doc_trees": 0
+  },
+  "invariants": {
+    "zero_suffix_reprefills": true,
+    "zero_false_negative_page_skips": true,
+    "zero_bit_classical_int8_diff": true,
+    "zero_bit_causal_prefix_leak": true,
+    "ddr4_expert_spill_zero": true,
+    "p150_attached": true,
+    "max_kv_1048576": true,
+    "kvblk_positions_invalidated_zero": true,
+    "full_relro_pie_nx": true,
+    "build_1_equals_build_2": true,
+    "ca17_17_of_17": true,
+    "iso_22_standard_conformity": true,
+    "compactions_zero": true
+  },
+  "artifacts": {
+    "benchmark_ledger": "build/stage15_verify/STAGE15_TURN4_BENCHMARK_RECEIPT.md",
+    "b1_b4_receipt": "build/stage15_verify/stage15_b1_b4_receipt.json",
+    "turn4_live_receipt": "build/stage15_verify/stage15_turn4_live_receipt.json",
+    "ca17_receipt": "build/stage15_verify/ca17_turn4_receipt.json",
+    "california_doc_sha512_prefix": "c998ac64946d461f"
+  }
+}
