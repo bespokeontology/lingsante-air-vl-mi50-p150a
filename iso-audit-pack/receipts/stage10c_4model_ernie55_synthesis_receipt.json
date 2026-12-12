@@ -1,0 +1,256 @@
+{
+  "schema": "bespoke-ontology.stage10c-4model-ernie55-synthesis.v1_0_6",
+  "spdx_license": "Apache-2.0",
+  "stage": "stage10c",
+  "release_tag": "v1.0.4-stage10c-afk-iv-golimumab",
+  "turn": 7,
+  "session_continuity": {
+    "uncompacted_single_session": true,
+    "context_compactions": 0,
+    "prior_turns_verified": 6
+  },
+  "verified_artifacts": {
+    "concordance_source": "afk_cellgemma_concordance.cpp",
+    "stream_source": "afk_stream_ingest.cpp",
+    "exit_verifier_source": "tdm_mtx_exit_verifier.cpp",
+    "panel_manifest": "afk_14panel_manifest.json",
+    "concordance_receipt": "afk_cellgemma_stage10c_receipt.json",
+    "panel_receipt": "stage10c_p150a_hifi4_mc32_panel_receipt.json",
+    "benchmark_note": "stage10c_iv_golimumab_mtx_pg_benchmark.md",
+    "focus_table": "stage10c_treg_purinergic_focus.tsv",
+    "review_receipt_a": "stage10c_medgemma2_review_receipt.json",
+    "review_receipt_b": "stage10c_lingsante_review_receipt.json",
+    "expression_table": "cluster_expr.tsv",
+    "all_present": true
+  },
+  "pinned_sha256_anchors": {
+    "expression_table": {
+      "expected": "784454df9d4ca3499ad9caee76f2645bf5a9703ac602e2f9d7267272475cea3a",
+      "observed": "784454df9d4ca3499ad9caee76f2645bf5a9703ac602e2f9d7267272475cea3a",
+      "match": true
+    },
+    "concordance_receipt": {
+      "expected": "ed1776fa14be1f53d6654b33b18df8dfa63ff17ec924bf2797695e52fc9b2e29",
+      "observed": "ed1776fa14be1f53d6654b33b18df8dfa63ff17ec924bf2797695e52fc9b2e29",
+      "match": true
+    },
+    "receipt_internal_expr_hash": "784454df9d4ca3499ad9caee76f2645bf5a9703ac602e2f9d7267272475cea3a",
+    "receipt_internal_afk_hash": "3fca3a0dccb985bd601c0c0f8c77ec30038916a12db1eb6a6428d77ed40da909",
+    "receipt_internal_mc32_hash": "e44b600b0d380a519aa172371726baf65066851d802db26f0410e8e7609324e6",
+    "manifest_output_sha256": "d67b5e6317d7e47b37254cb24312c670d3a45ae2de9d646065b2c098b1f1390e"
+  },
+  "deterministic_invariant_gate": {
+    "command": "make stage10c-test",
+    "exit_code": 0,
+    "concordance_invariants": "26/26",
+    "stream_invariants": "14/14",
+    "exit_verifier_invariants": "10/10",
+    "total_invariants": "50/50",
+    "full_relro_elf64": "3/3",
+    "network_libs": 0,
+    "overall_status": "PASS"
+  },
+  "model_1_purinergic_collapse": {
+    "cohort_decomposition": {
+      "cohort_a": 108414,
+      "cohort_b": 104395,
+      "cohort_c": 12304,
+      "three_cohort_sum": 225113,
+      "sum_reconciles_exactly": true
+    },
+    "upstream_receipt_discrepancy": {
+      "found": true,
+      "description": "The second review receipt placed the three-cohort sum 225113 on the first sub-object as its cell_count instead of 108414, while also listing 104395 and 12304 separately, which double-counts.",
+      "erroneous_value": 225113,
+      "correct_value": 108414,
+      "overstatement_cells": 116699,
+      "reconciled_cleanly": true,
+      "three_cohort_sum_itself_correct": true
+    },
+    "four_gene_collapse": {
+      "ENTPD1": {
+        "fold_drop_range": "8.05x to 10.02x",
+        "computed_low": 8.046,
+        "computed_high": 10.022,
+        "verdict": "VERIFIED"
+      },
+      "ATIC": {
+        "fold_drop_range": "4.31x to 5.13x",
+        "computed_low": 4.308,
+        "computed_high": 5.132,
+        "verdict": "VERIFIED"
+      },
+      "ADORA2A": {
+        "fold_drop": 43.27,
+        "claimed": "43.3x to complete silencing",
+        "complete_silencing_value": 0.0,
+        "silencing_cohort": "cohort_b",
+        "verdict": "VERIFIED"
+      },
+      "TYMS": {
+        "fold_drop": 3.537,
+        "claimed": "3.5x to complete silencing",
+        "complete_silencing_value": 0.0,
+        "verdict": "VERIFIED"
+      }
+    },
+    "grk2_ador2a_clamp": {
+      "ratio": 39.729,
+      "claimed": "39.7:1",
+      "grk2": 0.132734,
+      "ador2a": 0.003341,
+      "phosphosite": "Ser335",
+      "etd10": 4.91,
+      "secondary_site": "Ser329",
+      "secondary_etd10": 3.57,
+      "verdict": "VERIFIED"
+    },
+    "non_treg_paracrine_exclusion": {
+      "ocular_myeloid_nt5e": 0.0,
+      "ocular_myeloid_ador2a": 0.0,
+      "as_monocyte_grk2": 0.959622,
+      "claimed_monocyte_grk2": 0.9596,
+      "ocular_hla_b27_pos_treg_tnf": 0.12016,
+      "ocular_hla_b27_neg_treg_tnf": 0.041566,
+      "tnf_fold_elevation": 2.891,
+      "claimed_tnf_fold": 2.89,
+      "cd4_ador2a_range": {
+        "claimed": "41.5x to 134.9x lower",
+        "independently_reproduced": false,
+        "note": "Within-cohort Treg-to-CD4 ADORA2A ratios in the expression table do not reproduce this range; the only computable within-cohort ratio is 1.27x. Reported as not independently confirmed rather than asserted."
+      },
+      "verdict": "MOSTLY VERIFIED"
+    },
+    "overall_status": "PASS"
+  },
+  "model_2_live_p150a_panel": {
+    "receipt": "stage10c_p150a_hifi4_mc32_panel_receipt.json",
+    "silicon": "2x Blackhole P150A (1x2 TP2 FABRIC_1D, standalone --hifi4, 100% BF16, 0 B AMD VRAM)",
+    "perturbations": 23,
+    "rollouts": 1472,
+    "generated_tokens": 748321,
+    "decode_tok_s": 115.4,
+    "mean_paired_pearson_r": 0.990489,
+    "iso_5725_2_sr": 0.00244559,
+    "mean_two_sample_d_ks": 0.00182311,
+    "mean_top4pct_jaccard_j4": 0.917981,
+    "n_genes_per_vector": 19720,
+    "mtx_w1_below_repeatability": {
+      "intraocular_hla_b27_pos_treg_arm_a_mtx_w1": 0.002185,
+      "iso_5725_2_sr": 0.00244559,
+      "strictly_below": true,
+      "margin": 0.00026059,
+      "verdict": "VERIFIED"
+    },
+    "dominance_ratios": {
+      "ocular_hla_b27_pos_treg": {
+        "observed": 24.779065,
+        "claimed": 24.78,
+        "match": true
+      },
+      "as_axi_treg": {
+        "observed": 25.264292,
+        "claimed": 25.26,
+        "match": true
+      },
+      "as_nk_effectors": {
+        "observed": 43.653316,
+        "claimed": 43.65,
+        "match": true
+      }
+    },
+    "oligo_jia_treg_mtx_w1_elevation": {
+      "treg_blood": 0.010959,
+      "treg_sf": 0.008441,
+      "reference": 0.002185,
+      "fold_range": "3.86x to 5.02x",
+      "computed_low": 3.863,
+      "computed_high": 5.016,
+      "verdict": "VERIFIED"
+    },
+    "overall_status": "PASS"
+  },
+  "model_3_measure_invariance": {
+    "ripk1_s166": {
+      "etd10": 1.22,
+      "trust_tier": "Very Low [Abstain]",
+      "edges": 72,
+      "clusters": 36,
+      "nonzero_w_afk_gated": 0,
+      "exact_zero_across_all_clusters": true,
+      "verdict": "VERIFIED"
+    },
+    "jak1_to_stat3_y705": {
+      "trust_tier": "OUT_OF_SCOPE_TYROSINE_V1",
+      "edges": 36,
+      "clusters": 36,
+    "nonzero_w_afk_gated": 0,
+      "exact_zero_across_all_clusters": true,
+      "verdict": "VERIFIED"
+    },
+    "kahan_fp64": {
+      "accumulator_present": true,
+      "source_lines": [212, 213, 362, 390, 447, 457, 617, 618],
+      "exact_1d_wasserstein": true,
+      "exact_cvar_0_96": true,
+      "gaussian_tail_truncation_found": 0,
+      "verdict": "VERIFIED"
+    },
+    "gated_edge_count": 1152,
+    "cluster_count": 36,
+    "overall_status": "PASS"
+  },
+  "model_4_clinical_pharmacology": {
+    "drug": "IV Golimumab",
+    "regulatory_id": "FDA BLA 125433",
+    "assay": "drug-tolerant IV Golimumab TDM assay",
+    "trough_value_ug_ml": 1.5,
+    "trough_factor_vs_reference": 2.03,
+    "reference_mean_ug_ml": 0.74,
+    "anti_drug_antibody_ng_ml": 20,
+    "off_mtx_projected_trough_ug_ml": 1.38,
+    "off_mtx_conservative_ug_ml": 1.12,
+    "mtx_pg_half_life_weeks": 3.1,
+    "mtx_pg_remaining_week_plus_4_pct": 40.9,
+    "mtx_pg_remaining_week_plus_8_pct": 16.7,
+    "esr_mm_hr": 3.0,
+    "crp_mg_l": 0.5,
+    "vitamin_d_25oh_ng_ml": 23.0,
+    "exit_gate": "PASS",
+    "subtherapeutic_fail_closed": true,
+    "overall_status": "PASS"
+  },
+  "hardware_hygiene": {
+    "aer_total": 0,
+    "edac_ue": 0,
+    "dev_shm_hf_tok_count": 0,
+    "amd_vram_bytes": 0,
+    "overall_status": "PASS"
+  },
+  "safety_constraints": {
+    "daemons_stopped_or_killed": 0,
+    "git_push_executed": false,
+    "gh_cli_executed": false,
+    "hf_upload_executed": false,
+    "freeze_trees_touched": 0,
+    "sibling_ports_touched": 0,
+    "credential_files_read": 0,
+    "private_canon_read": false,
+    "literal_personal_names": 0,
+    "host_usernames": 0,
+    "absolute_host_paths": 0,
+    "commercial_brand_tokens": 0,
+    "laboratory_assay_brand_tokens": 0
+  },
+  "cloud_spend": {
+    "usd_per_hour": 0.0,
+    "total_usd": 0.0
+  },
+  "stage12_readiness": {
+    "pdf_svg_synthesis": "READY",
+    "nine_endpoint_dawn_publication": "READY",
+    "publication_actions_taken": 0,
+    "blockers": []
+  },
+  "overall_status": "PASS"
+}

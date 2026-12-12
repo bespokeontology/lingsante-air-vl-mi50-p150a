@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "LingSante-3.1-air-VL Pure-C++17 & gfx906 HIP Multimodal Inference Engine"
+message: "If you use this software or quantized weight layout, please cite this repository and inclusionAI/LingSante-3.1-air-VL."
+type: software
+version: "v1.0.0"
+date-released: "2026-12-03"
+repository-code: "https://github.com/bespokeontology/lingsante-air-vl-mi50-p150a"
+license: Apache-2.0
+authors:
+  - name: "bespoke ontology"
+    affiliation: "the kitchen"
+  - name: "Google Gemini"
+    affiliation: "Google DeepMind (Gemini Carbon & Gemini Neon & Antigravity)"
+keywords:
+  - "LingSante-3.1-air-VL"
+  - "bailing_moe_v3_vl"
+  - "KDA"
+  - "Gated MLA"
+  - "WHT128-HLUT4"
+  - "gfx906"
+  - "AMD EPYC 7542"
+  - "Pure C++17"
+references:
+  - type: software
+    title: "LingSante-3.1-air-VL"
+    authors:
+      - name: "inclusionAI / Ant Group"
+    url: "https://huggingface.co/inclusionAI/LingSante-3.1-air-VL"
+abstract: >-
+  Pure-C++17 and zero-scratch gfx906 HIP multimodal inference engine for
+  inclusionAI/LingSante-3.1-air-VL (124.85B total / 5.5B active, 42 layers 5:1
+  KDA + Absorbed Gated MLA, 512 top-8 WHT128-HLUT4 MoE, 27-layer 1152-dim
+  Qwen3VLMoeVisionModel ViT, 3D M-RoPE [8,12,12], ling3 tool/reasoning parser,
+  and 3-tier CRC32C .kvblk state/KV persistence) running on AMD EPYC 7542 +
+  multi-MI50 HBM2.
