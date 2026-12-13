@@ -1,0 +1,19 @@
+{
+  "schema": "bespoke-ontology.california-statutory-conformity.v3",
+  "document_path": "iso-audit-pack/CALIFORNIA_STATUTORY_CONFORMITY.md",
+  "document_bytes": 39231,
+  "document_sha512": "241190d4cd73d2c5da6a136dc2db55abfc70353ae8b1a7560a9cc8ed957aefe4e6c566b57bde93540d4cca8231207c0beb7421ea6821cd794a8347f1055e3383",
+  "iso_receipt_sha512": "555092abc985a546da5816378f2de827ebe3d96165772881d9ef559871511d874891c2592fef865fdb88cb7203a126b9e206676d36edbaa9427244b0be6bde1c",
+  "dhf_zip_status": "verified",
+  "dhf_zip_bytes": 11046477,
+  "dhf_zip_entries": 2,
+  "dhf_zip_uncompressed_bytes": 102471165,
+  "dhf_zip_sha512": "f47829b93b15ded9e56ae5eea8dd91d0914acba01b9f597a148b3e2484608611993d2c56fa66910746187b2c6a380d6e265f0b6647ae2385247be3a042420f59",
+  "ab2013_section_3111_items_verified": 12,
+  "sb942_offline_detector_cli": "--verify-sb942",
+  "standards_crosswalk_count": 22,
+  "continuous_change_control_gates": ["CC-1", "CC-2", "CC-3"],
+  "gates_passed": 17,
+  "gates_total": 17,
+  "overall_pass": true
+}
