@@ -1,0 +1,14 @@
+{
+  "schema": "bespoke-ontology.stage15-dhf-replay.v1",
+  "release_tag": "v2.1.0-stage18-tp3-224g",
+  "total_lines": 175054,
+  "total_bytes": 111071786,
+  "turns_observed": 16,
+  "turns_completed": 16,
+  "reasoning_blocks": 262,
+  "reasoning_stream_events": 43589,
+  "tool_calls": 509,
+  "compactions": 0,
+  "session_jsonl_sha512": "6b9d591ca1eb944a39c18ed47f563345afc45f2cbcdc9f39218b080cf10fdcbc9b4d83faa2ecef348a1508ef1175b28defb7c012e6d7a289f147b0c8f4f7715d",
+  "replay_md_sha512": "4c38cee705131cc4679497c1203897a561af3c6a8944437f35d8b28960cad55b517ca2d2cf49c46b3c94d7bce441153005378119a3c10c5fd3a868ef1e726754"
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "bespoke-ontology.stage15-dhf-replay.v1",
+  "release_tag": "v2.2.0-stage19-tp3-ring-224g",
+  "total_lines": 2604,
+  "total_bytes": 14997373,
+  "turns_observed": 18,
+  "turns_completed": 18,
+  "reasoning_blocks": 276,
+  "reasoning_stream_events": 295,
+  "tool_calls": 531,
+  "compactions": 0,
+  "session_jsonl_sha512": "35c6949e55f72adf0ab37101ed630609ce364eb4745d6b5ae8c247c0da043bafddc5e77aa5821cd10db260c7771fe78692d2ca1556db6dafc26b86f782220d37",
+  "replay_md_sha512": "f5a1c35f1dc437be50a6392a0eea3275c2767d08774916c05ce78c9ae15ed1d438f67a90d756099f7386e5fc24d76b3107509b63dc157bdb5ce6e949cf60f7b1",
+  "session_format": "v4",
+  "peak_context_tokens": 621415,
+  "cumulative_tokens": 139733172,
+  "cumulative_input_tokens": 1424377,
+  "cumulative_cache_read_tokens": 138005275,
+  "cumulative_output_tokens": 303520
+}
